@@ -11,7 +11,9 @@
       rel="stylesheet"
     />
     <style>
-      /* palette, panels and controls copied from src/user study/study1.html so both studies look alike */
+      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+         PALETTE AND LAYOUT
+         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
       :root {
         --bg: #07060e;
         --line: rgba(162, 142, 228, 0.16);
@@ -21,7 +23,7 @@
         --faint: #544e6c;
         --lav: #b6a2f2;
         --blue: #8ab0ee;
-        --mauve: #dca6dc;   /* only block B's third letter: blue, lav, mauve continue the gradient */
+        --mauve: #dca6dc;   /* third letter in block B, carries on the blue-lav gradient */
         --ok: #86d2a8;
         --bad: #e89aa8;
         --grad: linear-gradient(90deg, #8ab0ee, #b6a2f2);
@@ -58,6 +60,9 @@
       }
       .slab { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--lav); margin-bottom: 18px; }
 
+      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+         PLAYERS AND SCALES
+         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
       .vids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
       @media (max-width: 680px) { .vids { grid-template-columns: 1fr; } }
       .vid { border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px 10px; background: #0b0915; }
@@ -85,7 +90,7 @@
       }
       .choice input:focus-visible + span, .dots input:focus-visible + span, .words input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
       .dots { display: flex; gap: 4px; justify-content: center; }
-      /* end words of a 1-5 scale: as wide as the five dots, so the words sit over dot 1 and dot 5 */
+      /* as wide as the five dots so the end words sit over dot 1 and dot 5 */
       .ends { display: flex; justify-content: space-between; width: 151px; font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.3; }
       .sub { font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.3; white-space: nowrap; }
       .cell .ends { display: none; }
@@ -97,7 +102,10 @@
         color: var(--muted); font-size: 12px; transition: 0.16s;
       }
 
-      /* one grid for the whole table: the header cells and the row cells share the columns, so they line up */
+      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+         BLOCK A TABLE
+         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
+      /* one grid for header and rows, otherwise the columns drift apart */
       .rows {
         display: grid; grid-template-columns: minmax(230px, 1fr) repeat(var(--n), auto); column-gap: 0; align-items: stretch;
         margin-top: 16px;
@@ -119,21 +127,21 @@
         .trow > .cell { display: flex; align-items: center; border-top: 0; padding: 3px 0; }
         .cell::before { display: block; flex: 0 0 auto; }
         .trow > .cell { justify-content: flex-start; }
-        .cell .ends { display: flex; }   /* no header row here, so each 1-5 scale carries its own end words */
+        .cell .ends { display: flex; }   /* no header row here so each scale carries its own end words */
       }
 
       .goal { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
       .goal b { color: var(--lav); font-weight: 400; }
-      /* block A: the intro's three questions again, small and quiet, between the goal and the players */
       .ask { list-style: none; margin: -4px 0 12px; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
       .ask b { color: var(--lav); font-weight: 400; }
 
-      /* block B: three fixed players, then per lane a least..most line with three slots, and a tray the letters start in.
-         A, B, C each keep one accent (--c), on the player's badge and on the bubble */
+      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+         BLOCK B LANES
+         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
       .vids + .vids { margin-top: 10px; }
       .vids.three { grid-template-columns: repeat(3, 1fr); }
       @media (max-width: 680px) { .vids.three { grid-template-columns: 1fr; } }
-      .vid .dev { color: var(--lav); font-size: 10px; letter-spacing: 0; margin-left: 4px; }
+      /* --c: one accent per letter, same on the player badge and the bubble */
       .let {
         display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; vertical-align: 1px;
         border: 1px solid var(--c); color: var(--c); background: #151127; font-size: 11px; letter-spacing: 0; line-height: 1;
@@ -145,7 +153,6 @@
       .lend { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lav); flex: 0 0 auto; }
       .lend:first-child { color: var(--blue); }
       .slots { position: relative; flex: 1; display: flex; gap: 12px; padding: 0 14px 0 4px; }
-      /* the line itself, an arrow towards most; the slots sit on it */
       .slots::before { content: ""; position: absolute; left: 0; right: 6px; top: 50%; height: 2px; margin-top: -1px; background: var(--grad); opacity: 0.6; }
       .slots::after {
         content: ""; position: absolute; right: 0; top: 50%; margin-top: -6px; opacity: 0.8;
@@ -172,7 +179,7 @@
       .card.lifted { opacity: 0.3; }
       .card.flying { position: fixed; z-index: 10; pointer-events: none; cursor: grabbing; box-shadow: var(--glow); }
       @media (max-width: 560px) {
-        /* end words above the line's two ends, so the three slots get the full width */
+        /* end words above the line so the slots get the full width */
         .scale { flex-wrap: wrap; gap: 4px 0; }
         .lend:last-child { margin-left: auto; }
         .slots { order: 2; flex: 1 1 100%; gap: 5px; padding: 0 12px 0 0; }
@@ -180,6 +187,9 @@
         .tray { gap: 4px 8px; padding: 5px 8px; }
       }
 
+      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+         INTRO, BUTTONS, LAST SCREENS
+         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
       .consent p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
       .consent ul { list-style: none; margin: 0 0 12px; }
       .consent li { color: var(--muted); font-size: 13px; margin-bottom: 4px; padding-left: 14px; position: relative; }
@@ -203,7 +213,6 @@
         cursor: pointer; transition: 0.2s; box-shadow: var(--glow);
       }
       .btn:hover { filter: brightness(1.08); }
-      /* study1 validated on click; here next stays visibly off until the page is complete */
       .btn:disabled { cursor: default; opacity: 0.35; box-shadow: none; filter: none; }
       .btn.loading { position: relative; color: transparent !important; pointer-events: none; }
       .btn.loading::after {
@@ -240,6 +249,7 @@
         </div>
         <div class="pbar"><i id="pfill"></i></div>
       </header>
+      <!-- every screen gets drawn in here by the script -->
       <div class="stage" id="stage"><p class="note">loading…</p></div>
       <div class="actions" id="actions">
         <button class="btn ghost" id="back">← back</button>
@@ -249,22 +259,21 @@
     </div>
 
     <script>
-      // The real Apps Script URLs are live endpoints: paste them only into the deployed copy, never commit them.
-      // While one is "REPLACE_ME" its payload is logged to the console instead of sent.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  SETTINGS
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
       const ENDPOINT = "https://script.google.com/macros/s/AKfycbzG9K91W_QH_nzwtKr42DJJ601ql7wFX2nNQzjx8acmdeRd2Z8Fe_4GDgE6ASnjTqnj/exec";          // answers sheet
-      const ENDPOINT_RAFFLE = "https://script.google.com/macros/s/AKfycbzcsVm1M4M8lzedixIzW0xkfJjCJBYaCtb7wnEqOKFzcqbfrLXyUy8tnD5M5CQJOBMU1w/exec";   // second script, second sheet: raffle emails, never joined to answers
-      const PROLIFIC_CODE = "REPLACE_ME";     // Prolific's fixed completion code for this study
+      const ENDPOINT_RAFFLE = "https://script.google.com/macros/s/AKfycbzcsVm1M4M8lzedixIzW0xkfJjCJBYaCtb7wnEqOKFzcqbfrLXyUy8tnD5M5CQJOBMU1w/exec";   // raffle emails, own sheet, never joined to answers
+      const PROLIFIC_CODE = "REPLACE_ME";     // prolific completion code
 
       const CONSENT_INFO = {
-        // fill in at deploy time; no names in the repo (double-blind)
         researcher: "Madeleine Sandri",
         institution: "Game Technology Center, ETH Zürich",
         contact: "sandrim@ethz.ch",
       };
 
-      // the questions per block. A: key, header, full question (tooltip), small second header line (or the end
-      // words of a 1-5 scale), button labels and the value of the first one (the rest count up from it).
-      // B: key and lane title; the value is the slot a sound is dragged to, 0 least .. 2 most
+      // A: key, header, tooltip, end words or sub line, button labels, value of the first button
+      // B: key and lane title, the answer is the slot the letter lands in (0 least .. 2 most)
       const SCALES = {
         A: [
           { k: "material", h: "style?", q: "how much of the style does it carry?", ends: ["not at all", "completely"], words: ["1", "2", "3", "4", "5"], v0: 1 },
@@ -276,7 +285,7 @@
           { k: "structure", h: "2. which one is still the most recognisable?" },
         ],
       };
-      // the data key stays "material"; the page says "style"
+      // data key stays "material", the page says style
       const GOAL = {
         A: "transfer the timbre of the style onto the reference, while keeping the reference's structure and identity.",
         B: "rank the following sounds in order.",
@@ -291,8 +300,11 @@
       };
       const stage = $("stage"), counter = $("counter"), pfill = $("pfill"), nextBtn = $("next"), backBtn = $("back"), note = $("note");
 
-      // Prolific appends PROLIFIC_PID and gets its completion code; a direct visitor gets a random id
-      // written into the URL so a reload keeps it, and is offered the raffle instead.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  PARTICIPANT ID
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      // prolific sends PROLIFIC_PID and gets the code, anyone else gets a random id put in the url
+      // (cause a reload has to keep it) and the raffle instead
       const url = new URL(location.href);
       const prolificPid = url.searchParams.get("PROLIFIC_PID");
       let pid = prolificPid || url.searchParams.get("pid");
@@ -301,21 +313,24 @@
         url.searchParams.set("pid", pid);
         history.replaceState(null, "", url);
       }
-      const KEY = "dafx_listen_ranks_" + pid;   // new key: a saved run from an older page cannot resume here
-      // ?dev=1: review mode. Next is never gated and Enter presses it, so the author can run through
-      // all 12 pages in a minute. Never used by participants; the payload is still logged, not sent.
-      const DEV = url.searchParams.get("dev") === "1";
-      if (DEV) document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.defaultPrevented) nextBtn.click(); });
-      // dev_key.json names the conditions; it is NOT deployed (see README), so the page only ever shows codes to participants
-      let DEV_KEY = {};
-      if (DEV) fetch("dev_key.json", { cache: "no-store" }).then((r) => r.json()).then((k) => (DEV_KEY = k)).catch(() => {});
+      const KEY = "dafx_listen_ranks_" + pid;   // new key name, a run saved by an older page must not resume here
 
-      // FNV-1a + mulberry32: page order and row order must be reproducible from the pid alone.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  ORDER AND SHUFFLING
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // HASH
+      // FNV-1a of a string, seeds every shuffle from the pid alone
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function hash(s) {
         let h = 2166136261;
         for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
         return h >>> 0;
       }
+
+      // RNG
+      // mulberry32, same pid same page and row order on every visit
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function rng(seed) {
         return () => {
           seed = (seed + 0x6d2b79f5) | 0;
@@ -324,6 +339,10 @@
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       }
+
+      // SHUFFLE
+      // fisher-yates on a copy, the trial list stays as loaded
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function shuffle(arr, rand) {
         const a = arr.slice();
         for (let i = a.length - 1; i > 0; i--) {
@@ -333,8 +352,14 @@
         return a;
       }
 
-      // S.i indexes PAGES: block A, then block B. S.pages holds each visited page's state by page id, already in
-      // the logged shape, so back / forward / reload restore it; payload.pages is built from it at the end.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  SAVED STATE
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // FRESH
+      // empty run. S.pages keeps every visited page by id already in the logged shape,
+      // back / forward / reload just read it again, payload.pages gets built from it at the end
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function fresh() {
         return {
           screen: "intro", i: 0, raffle_sent: false, pages: {},
@@ -343,10 +368,14 @@
       }
       let S;
       try {
-        S = DEV ? fresh() : (JSON.parse(localStorage.getItem(KEY)) || fresh());   // dev mode never resumes: a reload starts over
+        S = JSON.parse(localStorage.getItem(KEY)) || fresh();
       } catch (e) {
         S = fresh();
       }
+
+      // SAVE
+      // whole state to localStorage on every change, quiet if storage is blocked
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function save() {
         try {
           localStorage.setItem(KEY, JSON.stringify(S));
@@ -356,7 +385,14 @@
       let PAGES = [], FIRST_REF = "";
       let onNext = null, onBack = null;
 
-      // Returns a fresh root so per-screen listeners die with the screen instead of piling up on #stage.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  SCREEN BITS
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // SHOW
+      // swap the stage for a new screen and reset the buttons. hands back a fresh root
+      // so the screen's listeners die with it instead of piling up on #stage
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function show(html, label, frac, btn) {
         const root = el("div", null, html);
         stage.replaceChildren(root);
@@ -365,7 +401,7 @@
         nextBtn.textContent = btn || "next →";
         nextBtn.disabled = true;
         nextBtn.style.display = "";
-        backBtn.style.display = "none";   // only study pages after the first show it
+        backBtn.style.display = "none";
         onBack = null;
         $("actions").style.display = "";
         note.textContent = "";
@@ -373,7 +409,7 @@
         return root;
       }
 
-      // the three block A questions as worded in the intro; the block A pages repeat them as a small reminder from the same list
+      // worded as in the intro, block A pages repeat them as a small reminder
       const ASK = [
         ["style?", "how much of the style does it carry?"],
         ["recognisable?", "can you still recognise the reference sound in it?"],
@@ -382,21 +418,28 @@
       const asks = ASK.map(([t, q]) => `<li><b>${t}</b> ${q}</li>`).join("");
 
       const ends = (sc) => `<span class="ends"><span>${sc.ends[0]}</span><span>${sc.ends[1]}</span></span>`;
-      // 1-5 scales are dots with their end words (shown only in the narrow layout), the rest pill buttons
+      // 1-5 scales are dots (end words only show in the narrow layout), the rest pills
       const buttons = (name, sc) => `${sc.ends ? `<div>${ends(sc)}` : ""}<div class="${sc.ends ? "dots" : "words"}">${sc.words
         .map((w, n) => `<label><input type="radio" name="${name}" value="${sc.v0 + n}"><span>${w}</span></label>`).join("")}</div>${sc.ends ? "</div>" : ""}`;
 
-      // block B: sound A..C is the j-th test in the page's shuffled order. Each has one fixed player on top; in each
-      // lane it is a letter bubble (no sound of its own) that starts in the tray. The letter's accent links the two.
+      // block B: sound A..C = j-th test in the page's order. one fixed player each, the lanes only get a
+      // letter bubble with no sound of its own, the accent ties the two together
       const ACC = ["var(--blue)", "var(--lav)", "var(--mauve)"];
-      const player = (it, j) => `<div class="vid"><div class="name">sound <span class="let" style="--c:${ACC[j]}">${"ABC"[j]}</span> <b data-m="${j}"></b>${DEV ? `<span class="dev">${DEV_KEY[it.cond] || it.cond}</span>` : ""}</div>
-        <audio controls controlslist="nodownload noplaybackrate" preload="auto" data-k="${j}" src="${it.test}"></audio></div>`;   // no ⋮ menu: a third of the width leaves the timeline room
+      const player = (it, j) => `<div class="vid"><div class="name">sound <span class="let" style="--c:${ACC[j]}">${"ABC"[j]}</span> <b data-m="${j}"></b></div>
+        <audio controls controlslist="nodownload noplaybackrate" preload="auto" data-k="${j}" src="${it.test}"></audio></div>`;   // no ⋮ menu cause a third of the width needs the room
       const card = (j) => `<div class="card" tabindex="0" data-j="${j}" style="--c:${ACC[j]}" aria-label="sound ${"ABC"[j]}">${"ABC"[j]}</div>`;
       const lane = (sc) => `<div class="lane" data-k="${sc.k}"><div class="ltitle">${sc.h}</div>
         <div class="scale"><span class="lend">least</span><div class="slots">${[0, 1, 2].map((s) =>
           `<div class="slot" tabindex="0" data-s="${s}" aria-label="${["least", "middle", "most"][s]}"></div>`).join("")}</div><span class="lend">most</span></div>
         <div class="tray" tabindex="0" aria-label="not placed">${[0, 1, 2].map(card).join("")}</div></div>`;
 
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  INTRO
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // RENDER INTRO
+      // consent, what the study is about, one sound to set the volume. raffle lines only without prolific
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderIntro() {
         const c = CONSENT_INFO;
         show(`
@@ -432,14 +475,20 @@
         };
       }
 
-      // One pair per page: reference and material on top, the tests below in a per-pid, per-page order.
-      // The page's state lives in S.pages[id] and is saved on every change, so back, forward and reload restore it.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  STUDY PAGES
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // RENDER PAGE
+      // one pair per page, reference and style on top, tests below in a per-pid per-page order.
+      // block A gets the rating table and the pick, block B three players and the lanes
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderPage() {
         const pg = PAGES[S.i], isB = pg.block === "B";
         const scales = SCALES[pg.block];
         const pickOn = !isB;
         const items = shuffle(pg.items, rng(hash(pid + ":" + pg.id)));
-        // items in the order shown on screen; pick is the picked row's cond
+        // items in screen order, pick is the picked row's cond
         const st = (S.pages[pg.id] ||= {
           page: pg.id, block: pg.block, pair: pg.pair, plays_ref: 0, plays_material: 0, time_ms: 0, pick: null,
           items: items.map((it) => ({
@@ -448,7 +497,7 @@
         });
         const rows = isB ? "" : items.map((it, j) => `
             <div class="trow">
-              <div class="tcell"><span class="tname">test ${j + 1} <b data-m="${j}"></b></span>${DEV ? `<span class="tname" style="color:var(--lav);width:auto">${DEV_KEY[it.cond] || it.cond}</span>` : ""}
+              <div class="tcell"><span class="tname">test ${j + 1} <b data-m="${j}"></b></span>
                 <audio controls preload="auto" data-k="${j}" src="${it.test}"></audio></div>
               ${scales.map((sc) => `<div class="cell" data-l="${sc.h}" title="${sc.q}">${buttons(j + "_" + sc.k, sc)}</div>`).join("")}
               ${pickOn ? `<div class="cell" data-l="best"><div class="dots"><label><input type="radio" name="pick" value="${it.cond}"><span>✓</span></label></div></div>` : ""}
@@ -472,7 +521,7 @@
           `page ${S.i + 1} of ${PAGES.length}`, S.i / (PAGES.length - 1));
         const tick = (k) => root.querySelectorAll(`[data-m="${k}"]`).forEach((b) => (b.textContent = "✓"));
 
-        // restore what this page already has: answers (B: the lanes, drawn below), pick, play ticks
+        // put back what the page already has, B lanes get drawn in lanes()
         st.items.forEach((o, j) => {
           if (!isB) scales.forEach((sc) => o[sc.k] != null && (root.querySelector(`input[name="${j}_${sc.k}"][value="${o[sc.k]}"]`).checked = true));
           if (o.plays) tick(j);
@@ -482,12 +531,12 @@
         if (st.plays_material) tick("material");
 
         const t0 = performance.now();
-        const leave = () => (st.time_ms += Math.round(performance.now() - t0));   // accumulates over visits
+        const leave = () => (st.time_ms += Math.round(performance.now() - t0));   // adds up over visits
         const complete = () => st.plays_ref && st.plays_material && st.items.every((o) => o.plays)
           && st.items.every((o) => scales.every((sc) => o[sc.k] != null)) && (!pickOn || st.pick != null);
-        const check = () => (nextBtn.disabled = !DEV && !complete());
+        const check = () => (nextBtn.disabled = !complete());
         check();
-        // Starting one clip pauses all others so two are never heard on top of each other.
+        // starting one pauses the rest, two sounds on top of each other can't be judged
         const players = root.querySelectorAll("audio");
         players.forEach((p) => p.addEventListener("play", () => {
           players.forEach((o) => o !== p && o.pause());
@@ -525,18 +574,23 @@
         };
       }
 
-      // Block B lanes. The state is st.items[j][k]: the slot card j sits in on lane k (0 least .. 2 most), or null
-      // while it is in the tray, so a partial placement restores like any other answer. Three ways to move a card:
-      // drag it (pointer events, so touch works too), or tap / Enter it and then tap / Enter a slot or the tray.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  BLOCK B LANES
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // LANES
+      // st.items[j][k] = slot of letter j on lane k (0 least .. 2 most), null while in the tray.
+      // drag it (pointer events so touch works too) or tap / enter the letter, then a slot or the tray
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function lanes(root, st, changed) {
-        let sel = null, drag = null, dragged = false;   // sel: the card picked by tap or keyboard, {k, j}
+        let sel = null, drag = null, dragged = false;   // sel: letter picked by tap or keys, {k, j}
         const draw = () => root.querySelectorAll(".lane").forEach((ln) => {
           const k = ln.dataset.k, slots = ln.querySelectorAll(".slot");
           st.items.forEach((o, j) => (o[k] == null ? ln.querySelector(".tray") : slots[o[k]]).append(ln.querySelector(`.card[data-j="${j}"]`)));
           ln.classList.toggle("picking", sel?.k === k);
           ln.querySelectorAll(".card").forEach((c) => c.classList.toggle("sel", sel?.k === k && sel.j === +c.dataset.j));
         });
-        // onto an occupied slot the cards swap; a card coming from the tray sends the one it displaces back there
+        // one letter per slot so ranks can't tie: a taken slot swaps, or sends its letter back to the tray
         const place = (k, j, s) => {
           const from = st.items[j][k];
           if (s != null) st.items.forEach((o, i) => i !== j && o[k] === s && (o[k] = from));
@@ -563,7 +617,7 @@
           act(t);
           t.focus();   // a moved card loses focus
         });
-        // a drag starts once the pointer has moved a few px; until then it may still be a tap
+        // only a drag after a few px, until then it's still a tap
         root.addEventListener("pointerdown", (e) => {
           const c = e.target.closest(".card");
           dragged = false;
@@ -594,7 +648,7 @@
             drag.fly.remove();
             drag.c.classList.remove("lifted");
             drag.over?.classList.remove("over");
-            dragged = true;   // the click that follows this pointerup is not a tap
+            dragged = true;   // the click after this pointerup is no tap
             if (e.type === "pointerup" && drag.over)
               place(drag.c.closest(".lane").dataset.k, +drag.c.dataset.j, drag.over.classList.contains("slot") ? +drag.over.dataset.s : null);
           }
@@ -605,6 +659,13 @@
         draw();
       }
 
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  LAST SCREENS AND SENDING
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // RENDER BACKGROUND
+      // last question plus the optional comment. both come back on reload, the comment never gates send
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderBackground() {
         const opts = ["sound designer", "musician", "neither"];
         const root = show(`
@@ -615,7 +676,6 @@
           <div class="q"><p class="stmt">anything you want to tell us? (optional)</p>
             <textarea class="field" id="comment" rows="4" maxlength="1000"></textarea>
           </div>`, "almost done", 1, "send →");
-        // both restored on reload; the comment never gates send
         S.payload.comment ??= "";
         const box = $("comment");
         box.value = S.payload.comment;
@@ -633,7 +693,9 @@
         onNext = () => go("submit");
       }
 
-      // no-cors hides the response, so only a network failure is detectable; that is what study1 did too.
+      // POST
+      // no-cors hides the response so only a network failure shows up. REPLACE_ME just logs it
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       async function post(endpoint, body, what) {
         if (endpoint === "REPLACE_ME") return console.warn(what + " endpoint not set; payload:", body);
         await fetch(endpoint, {
@@ -644,6 +706,9 @@
         });
       }
 
+      // RENDER SUBMIT
+      // send the answers, next turns into retry if the network fails
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       async function renderSubmit() {
         show(`<div class="done"><div class="spin" id="spin"></div><h2>almost done</h2><p>sending your answers… please don't close this tab.</p></div>`,
           "sending", 1, "retry");
@@ -660,6 +725,9 @@
         }
       }
 
+      // RENDER END
+      // thanks, then the prolific code or the raffle button
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderEnd() {
         const extra = S.payload.prolific
           ? `<p>completion code: <span class="code">${PROLIFIC_CODE}</span></p>`
@@ -672,7 +740,10 @@
         if ($("raffle")) $("raffle").addEventListener("click", () => go("raffle"));
       }
 
-      // The name and email live only in these inputs and the raffle request: never in S, the answers or localStorage.
+      // RENDER RAFFLE
+      // name and email live only in these inputs and the request, never in S or localStorage,
+      // so they can't end up next to the answers
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderRaffle() {
         show(`
           <div class="slab">raffle</div>
@@ -697,12 +768,23 @@
         };
       }
 
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  STUDY   °:•.🐠*.•🪸.•:°
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+
+      // GO
+      // move to a screen, save, draw it
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function go(screen, i = 0) {
         S.screen = screen;
         S.i = i;
         save();
         render();
       }
+
+      // RENDER
+      // S.screen -> its render function
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function render() {
         ({
           intro: renderIntro,
@@ -719,13 +801,12 @@
       });
       backBtn.addEventListener("click", () => onBack && onBack());
 
-      // Block A, then block B (B last so A is not primed by the amount pages),
-      // each block in its own pid-seeded order. Every B pair is also an A pair: if the last A page and
-      // the first B page share a reference, B is rotated by one so the same sounds never come twice in a row.
-      fetch("trials.json", { cache: "no-store" })   // an older cached trial list must never load
+      // A then B (B last so the ranking doesn't prime the ratings), each in its own pid order.
+      // every B pair is also an A pair, so if the seam repeats a reference B rotates by one
+      fetch("trials.json", { cache: "no-store" })   // never a stale trial list from cache
         .then((r) => r.json())
         .then(({ pages }) => {
-          FIRST_REF = pages[0].ref;   // the intro's volume-setting sound
+          FIRST_REF = pages[0].ref;   // intro volume sound
           const A = shuffle(pages.filter((p) => p.block === "A"), rng(hash(pid + ":A")));
           let B = shuffle(pages.filter((p) => p.block === "B"), rng(hash(pid + ":B")));
           if (B[0].ref === A[A.length - 1].ref) B = [...B.slice(1), B[0]];
@@ -737,7 +818,9 @@
         });
 
 
-      // Drifting node background from study1.html, trimmed.
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      //  BACKGROUND ANIMATION
+      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
       (function () {
         const cv = $("bg"), ctx = cv.getContext("2d");
         const reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -745,6 +828,10 @@
           [0.9, 0.66], [0.38, 0.84], [0.66, 0.82], [0.22, 0.4], [0.86, 0.4], [0.5, 0.12], [0.14, 0.9], [0.88, 0.88]];
         const rnd = () => Math.random() * 2 - 1;
         let w, h, nodes = [];
+
+        // SIZE
+        // fit the canvas to the window (dpr capped at 2) and lay the nodes out again
+        // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
         function size() {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           w = window.innerWidth;
@@ -756,6 +843,10 @@
         }
         size();
         window.addEventListener("resize", size);
+
+        // FRAME
+        // drift the nodes, link the close ones, pulse the glow. reduced motion gets one still frame
+        // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
         function frame(t, move) {
           if (move)
             for (const n of nodes) {
