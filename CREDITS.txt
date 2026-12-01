@@ -1,0 +1,28 @@
+Credits for the sounds used in this listening study
+
+The clips in clips/ are derived from the recordings below (trimmed, resampled, loudness-matched,
+and for the test sounds processed by the methods under study). Sources are from Freesound
+(https://freesound.org) unless marked as own recordings. CC BY files require attribution when reused.
+
+Style recordings
+
+file            source                                                                 author           license    url
+boing.wav       BOINGS_Jews Harp.wav                                                   stevielematt     CC0        https://freesound.org/people/stevielematt/sounds/538066/
+bubbles.wav     Air bubbles underwater, recorded from surface, gurgle, released from a hollow pot.wav   breiti   CC0   https://freesound.org/people/breiti/sounds/585259/
+crunch.wav      Walking on Dry Leaves.wav                                              ChamoneSteyn     CC BY 4.0  https://freesound.org/people/ChamoneSteyn/sounds/542221/
+fire.wav        FIRECrkl-Blue Snowball Microphone, CU_Small, Crackling, Simulated_Nicholas Judy_TDC                       designerschoice  CC BY 4.0  https://freesound.org/people/designerschoice/sounds/807523/
+metal.wav       METLImpt-Samsung Galaxy Smartphone, CU_Frying Pan, Two, Quick Bangs, Tent Stake, Metal Clank_Nicholas Judy_TDC   designerschoice  CC BY 4.0  https://freesound.org/people/designerschoice/sounds/808909/
+stone.wav       Heavy stone door opens 2                                               PostProdDog      CC0        https://freesound.org/people/PostProdDog/sounds/578491/
+wood crack.wav  CrackingDryWood.wav                                                    HerbertBoland    CC BY 4.0  https://freesound.org/people/HerbertBoland/sounds/33206/
+
+Reference sounds
+
+file            source                                                                 author           license    url
+death_casualdeath.wav     casual-death-loose                                  gameaudio         CC0        https://freesound.org/s/220203/
+cutecartoon_happy.wav     own recording, voice Nadine Arendt                  the authors       CC BY 4.0  -
+grandpa_complain.wav      own recording, voice Fraser Rothnie                 the authors       CC BY 4.0  -
+impact_wetish.wav         soft-impact                                         daswaff           CC0        https://freesound.org/s/743678/
+jump_sand.wav             footstep-mountain-boots-wet-sand-sequence-mono      nox_sound         CC0        https://freesound.org/people/Nox_Sound/sounds/564893/
+levelup_classic.wav       ghost-horror-effect                                 kasdonatov        CC0        https://freesound.org/s/403123/
+mystery_equip.wav         holy-protections-skill-buff                         eminyilirim       CC BY 4.0  https://freesound.org/people/EminYILDIRIM/sounds/621206/
+pickup_rattlehappy.wav    game-pickup                                         ienba             CC0        https://freesound.org/people/IENBA/sounds/698768/
