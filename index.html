@@ -11,9 +11,7 @@
       rel="stylesheet"
     />
     <style>
-      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-         PALETTE AND LAYOUT
-         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
+      /* palette, panels and controls copied from src/user study/study1.html so both studies look alike */
       :root {
         --bg: #07060e;
         --line: rgba(162, 142, 228, 0.16);
@@ -23,8 +21,9 @@
         --faint: #544e6c;
         --lav: #b6a2f2;
         --blue: #8ab0ee;
-        --mauve: #dca6dc;   /* third letter in block B, carries on the blue-lav gradient */
+        --mauve: #dca6dc;   /* only block B's third letter: blue, lav, mauve continue the gradient */
         --ok: #86d2a8;
+        --peach: #f3bc8f;   /* only block A's fourth question, favourite (the thesis figures' soft peach) */
         --bad: #e89aa8;
         --grad: linear-gradient(90deg, #8ab0ee, #b6a2f2);
         --glow: 0 0 22px rgba(170, 150, 240, 0.28);
@@ -60,15 +59,27 @@
       }
       .slab { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--lav); margin-bottom: 18px; }
 
-      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-         PLAYERS AND SCALES
-         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
       .vids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
       @media (max-width: 680px) { .vids { grid-template-columns: 1fr; } }
       .vid { border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px 10px; background: #0b0915; }
       .vid .name { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 6px; }
       .vid .name b, .tname b { color: var(--ok); font-weight: 400; }
-      .vid audio { width: 100%; height: 40px; border-radius: 8px; display: block; }
+
+      /* the one sound player (replaces <audio controls>): a click always starts the sound from the top and stops any
+         other; lavender and glowing while it plays, a thin line for the progress */
+      .pl {
+        display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 14px;
+        border: 1px solid var(--line-2); border-radius: 999px; background: #0b0915; color: var(--muted);
+        font-family: var(--mono); font-size: 11.5px; cursor: pointer; transition: 0.16s;
+      }
+      .pl:hover { border-color: var(--lav); color: var(--text); }
+      .pl:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .pl .ic { flex: 0 0 auto; width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+      .pl .trk { flex: 1; height: 2px; border-radius: 2px; background: rgba(162, 142, 228, 0.16); overflow: hidden; }
+      .pl .trk i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--grad); }
+      .pl .lb::after { content: "play"; }
+      .pl.on { border-color: var(--lav); color: var(--lav); box-shadow: var(--glow); }
+      .pl.on .lb::after { content: "playing"; }
 
       .q { padding: 16px 0; border-top: 1px solid var(--line); }
       .stmt { font-size: 14px; margin-bottom: 12px; }
@@ -84,31 +95,50 @@
         display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%;
         border: 1px solid var(--line); color: var(--muted); font-size: 11.5px; transition: 0.16s;
       }
-      .choice label:hover span, .dots label:hover span, .words label:hover span { border-color: var(--line-2); color: var(--text); }
-      .choice input:checked + span, .dots input:checked + span, .words input:checked + span {
+      .choice label:hover span, .dots label:hover span { border-color: var(--line-2); color: var(--text); }
+      .choice input:checked + span, .dots input:checked + span {
         border-color: var(--lav); background: var(--lav); color: #0b0915; box-shadow: var(--glow);
       }
-      .choice input:focus-visible + span, .dots input:focus-visible + span, .words input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .choice input:focus-visible + span, .dots input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
       .dots { display: flex; gap: 4px; justify-content: center; }
-      /* as wide as the five dots so the end words sit over dot 1 and dot 5 */
-      .ends { display: flex; justify-content: space-between; width: 151px; font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.3; }
-      .sub { font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+      /* end words of a 1-7 scale: as wide as the seven dots, so the words sit over dot 1 and dot 7 */
+      .ends { display: flex; justify-content: space-between; width: 213px; font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.3; }
       .cell .ends { display: none; }
-      .words { display: flex; gap: 4px; justify-content: center; }
-      .words label { cursor: pointer; }
-      .words input { position: absolute; opacity: 0; pointer-events: none; }
-      .words span {
-        display: grid; place-items: center; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px;
-        color: var(--muted); font-size: 12px; transition: 0.16s;
-      }
 
-      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-         BLOCK A TABLE
-         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
-      /* one grid for header and rows, otherwise the columns drift apart */
+      /* block A: the one question on screen in a banner tinted with its own accent (--qc, set per question: style
+         lavender, recognisable blue, quality green, favourite peach); that step's selected dots / pick take it too */
+      .qa { --qc: var(--lav); }
+      .qhead {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-top: 16px; padding: 11px 16px;
+        border: 1px solid color-mix(in srgb, var(--qc) 38%, transparent); border-radius: 14px;
+        background: color-mix(in srgb, var(--qc) 7%, transparent); transition: 0.25s;
+      }
+      .qhead .stmt { margin: 0; }
+      @media (max-width: 560px) { .qhead { flex-direction: column-reverse; gap: 4px; } }   /* "question k of 4" above, the sentence gets the width */
+      .qhead .stmt b { color: var(--qc); font-weight: 500; margin-right: 10px; letter-spacing: 0.04em; }
+      .qk { font-size: 11px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--qc) 60%, var(--muted)); white-space: nowrap; }
+      .qa .dots input:checked + span {
+        border-color: var(--qc); background: var(--qc); box-shadow: 0 0 18px color-mix(in srgb, var(--qc) 32%, transparent);
+      }
+      .one { font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.3; }
+      /* the favourite pick: one radio-style pill per test sound, one choice among the four */
+      .fav { cursor: pointer; }
+      .fav input { position: absolute; opacity: 0; pointer-events: none; }
+      .fav span {
+        display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 9px; border: 1px solid var(--line);
+        border-radius: 999px; color: var(--muted); font-size: 12px; transition: 0.16s;
+      }
+      .fav i { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--line-2); }
+      .fav:hover span { border-color: var(--line-2); color: var(--text); }
+      .fav input:checked + span { border-color: var(--qc); color: var(--qc); background: color-mix(in srgb, var(--qc) 12%, transparent); }
+      .fav input:checked + span i { border-color: var(--qc); }
+      .fav input:checked + span i::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--qc); }
+      .fav input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+      /* one grid for the whole table: the header cells and the row cells share the columns, so they line up */
       .rows {
-        display: grid; grid-template-columns: minmax(230px, 1fr) repeat(var(--n), auto); column-gap: 0; align-items: stretch;
-        margin-top: 16px;
+        display: grid; grid-template-columns: minmax(230px, 1fr) auto; column-gap: 0; align-items: stretch;
+        margin-top: 10px;
       }
       .trow { display: contents; }
       .trow > .cell { padding-left: 7px; padding-right: 7px; display: flex; align-items: center; justify-content: center; }
@@ -119,29 +149,31 @@
       }
       .tcell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
       .tname { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; width: 62px; flex: 0 0 auto; }
-      .tcell audio { flex: 1 1 150px; min-width: 0; height: 34px; }
-      .cell::before { content: attr(data-l); display: none; font-size: 11px; color: var(--lav); letter-spacing: 0.14em; width: 122px; }
+      .tcell .pl { flex: 1 1 150px; min-width: 0; width: auto; }
+      .cell::before { content: attr(data-l); display: none; font-size: 11px; color: var(--qc, var(--lav)); letter-spacing: 0.14em; width: 122px; }
       @media (max-width: 760px) {
         .rows { grid-template-columns: 1fr; }
         .trow.thead { display: none; }
         .trow > .cell { display: flex; align-items: center; border-top: 0; padding: 3px 0; }
         .cell::before { display: block; flex: 0 0 auto; }
         .trow > .cell { justify-content: flex-start; }
-        .cell .ends { display: flex; }   /* no header row here so each scale carries its own end words */
+        .cell .ends { display: flex; }   /* no header row here, so each 1-7 scale carries its own end words */
+      }
+      /* seven dots and the label do not fit side by side on a phone: the label goes above */
+      @media (max-width: 480px) {
+        .trow > .cell { flex-wrap: wrap; }
+        .cell::before { width: 100%; }
       }
 
       .goal { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
       .goal b { color: var(--lav); font-weight: 400; }
-      .ask { list-style: none; margin: -4px 0 12px; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
-      .ask b { color: var(--lav); font-weight: 400; }
 
-      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-         BLOCK B LANES
-         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
+      /* block B: three fixed players, then per lane a least..most line with three slots, and a tray the letters start in.
+         A, B, C each keep one accent (--c), on the player's badge and on the bubble */
       .vids + .vids { margin-top: 10px; }
       .vids.three { grid-template-columns: repeat(3, 1fr); }
       @media (max-width: 680px) { .vids.three { grid-template-columns: 1fr; } }
-      /* --c: one accent per letter, same on the player badge and the bubble */
+      .vid .dev { color: var(--lav); font-size: 10px; letter-spacing: 0; margin-left: 4px; }
       .let {
         display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; vertical-align: 1px;
         border: 1px solid var(--c); color: var(--c); background: #151127; font-size: 11px; letter-spacing: 0; line-height: 1;
@@ -153,6 +185,7 @@
       .lend { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lav); flex: 0 0 auto; }
       .lend:first-child { color: var(--blue); }
       .slots { position: relative; flex: 1; display: flex; gap: 12px; padding: 0 14px 0 4px; }
+      /* the line itself, an arrow towards most; the slots sit on it */
       .slots::before { content: ""; position: absolute; left: 0; right: 6px; top: 50%; height: 2px; margin-top: -1px; background: var(--grad); opacity: 0.6; }
       .slots::after {
         content: ""; position: absolute; right: 0; top: 50%; margin-top: -6px; opacity: 0.8;
@@ -179,7 +212,7 @@
       .card.lifted { opacity: 0.3; }
       .card.flying { position: fixed; z-index: 10; pointer-events: none; cursor: grabbing; box-shadow: var(--glow); }
       @media (max-width: 560px) {
-        /* end words above the line so the slots get the full width */
+        /* end words above the line's two ends, so the three slots get the full width */
         .scale { flex-wrap: wrap; gap: 4px 0; }
         .lend:last-child { margin-left: auto; }
         .slots { order: 2; flex: 1 1 100%; gap: 5px; padding: 0 12px 0 0; }
@@ -187,16 +220,16 @@
         .tray { gap: 4px 8px; padding: 5px 8px; }
       }
 
-      /* 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-         INTRO, BUTTONS, LAST SCREENS
-         𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 */
       .consent p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
       .consent ul { list-style: none; margin: 0 0 12px; }
       .consent li { color: var(--muted); font-size: 13px; margin-bottom: 4px; padding-left: 14px; position: relative; }
       .consent li::before { content: "·"; position: absolute; left: 2px; color: var(--lav); }
       .consent li b { color: var(--lav); font-weight: 500; }
-      .consent audio { width: 100%; height: 40px; margin: 2px 0 12px; }
-      .consent p.meta { color: var(--faint); font-size: 11px; margin: 14px 0 0; }
+      .consent .pl { margin: 2px 0 12px; }
+      /* the ethics template's study information: all on screen, but smaller and quieter than the task text */
+      .consent .info-slab { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+      .consent .info li { font-size: 11.5px; line-height: 1.5; margin-bottom: 8px; }
+      .consent .info li b { display: block; font-weight: 400; }
       .consent p b { color: var(--text); font-weight: 500; }
       .agree {
         display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 14px 16px;
@@ -213,6 +246,7 @@
         cursor: pointer; transition: 0.2s; box-shadow: var(--glow);
       }
       .btn:hover { filter: brightness(1.08); }
+      /* study1 validated on click; here next stays visibly off until the page is complete */
       .btn:disabled { cursor: default; opacity: 0.35; box-shadow: none; filter: none; }
       .btn.loading { position: relative; color: transparent !important; pointer-events: none; }
       .btn.loading::after {
@@ -221,16 +255,12 @@
         animation: btnspin 0.7s linear infinite;
       }
       @keyframes btnspin { to { transform: rotate(360deg); } }
-      .spin { display: block; width: 22px; height: 22px; margin: 0 auto 16px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--lav); animation: btnspin 0.8s linear infinite; }
       .note { font-size: 12px; color: var(--faint); }
       .done { text-align: center; padding: 40px 0; }
       .done h2 { font-weight: 500; font-size: 26px; text-transform: lowercase; margin-bottom: 12px; }
       .done p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-      .code {
-        display: inline-block; margin: 14px 0; padding: 12px 22px; border: 1px solid var(--lav);
-        border-radius: 12px; color: var(--lav); font-size: 22px; letter-spacing: 0.2em; box-shadow: var(--glow);
-      }
       .ghost { background: transparent; color: var(--lav); box-shadow: none; }
+      .more { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
       .field {
         display: block; width: 100%; margin: 6px 0 12px; padding: 12px 16px; font-family: var(--mono); font-size: 14px;
         background: #0b0915; color: var(--text); border: 1px solid var(--line-2); border-radius: 12px; outline: none;
@@ -249,7 +279,6 @@
         </div>
         <div class="pbar"><i id="pfill"></i></div>
       </header>
-      <!-- every screen gets drawn in here by the script -->
       <div class="stage" id="stage"><p class="note">loading…</p></div>
       <div class="actions" id="actions">
         <button class="btn ghost" id="back">← back</button>
@@ -259,33 +288,36 @@
     </div>
 
     <script>
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  SETTINGS
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      // The real Apps Script URLs are live endpoints: paste them only into the deployed copy, never commit them.
+      // While one is "REPLACE_ME" its payload is logged to the console instead of sent.
       const ENDPOINT = "https://script.google.com/macros/s/AKfycbzG9K91W_QH_nzwtKr42DJJ601ql7wFX2nNQzjx8acmdeRd2Z8Fe_4GDgE6ASnjTqnj/exec";          // answers sheet
-      const ENDPOINT_RAFFLE = "https://script.google.com/macros/s/AKfycbzcsVm1M4M8lzedixIzW0xkfJjCJBYaCtb7wnEqOKFzcqbfrLXyUy8tnD5M5CQJOBMU1w/exec";   // raffle emails, own sheet, never joined to answers
-      const PROLIFIC_CODE = "REPLACE_ME";     // prolific completion code
+      const ENDPOINT_RAFFLE = "https://script.google.com/macros/s/AKfycbzcsVm1M4M8lzedixIzW0xkfJjCJBYaCtb7wnEqOKFzcqbfrLXyUy8tnD5M5CQJOBMU1w/exec";   // second script, second sheet: raffle emails, never joined to answers
 
       const CONSENT_INFO = {
+        // fill in at deploy time; no names in the repo (double-blind)
         researcher: "Madeleine Sandri",
         institution: "Game Technology Center, ETH Zürich",
         contact: "sandrim@ethz.ch",
+        funding: "ETH Zürich",
+        ethics: "XX ETHICS-YYY",   // placeholder: the application number goes in once the commission has approved
       };
 
-      // A: key, header, tooltip, end words or sub line, button labels, value of the first button
-      // B: key and lane title, the answer is the slot the letter lands in (0 least .. 2 most)
+      // the questions per block. A: key, label, question, end words of the 1-7 scale (none: the favourite pick, one of
+      // the four), accent; asked one at a time, in this order, and listed in the intro from this same list.
+      // B: key and lane title; the value is the slot a sound is dragged to, 0 least .. 2 most
       const SCALES = {
         A: [
-          { k: "material", h: "style?", q: "how much of the style does it carry?", ends: ["not at all", "completely"], words: ["1", "2", "3", "4", "5"], v0: 1 },
-          { k: "structure", h: "recognisable?", q: "can you still recognise the reference sound in it?", ends: ["not at all", "clearly"], words: ["1", "2", "3", "4", "5"], v0: 1 },
-          { k: "quality", h: "quality", q: "worse, the same or better than the reference and style recordings?", sub: "vs reference and style", words: ["worse", "same", "better"], v0: -1 },
+          { k: "material", h: "style", q: "how much of the style does it carry?", ends: ["not at all", "completely"], c: "var(--lav)" },
+          { k: "structure", h: "recognisable", q: "can you still recognise the reference sound in it?", ends: ["not at all", "clearly"], c: "var(--blue)" },
+          { k: "quality", h: "quality", q: "how good does it sound?", ends: ["bad", "excellent"], c: "var(--ok)" },
+          { k: "pick", h: "favourite", q: "which one does the job best overall: it carries the style and you can still recognise the reference?", c: "var(--peach)" },
         ],
         B: [
           { k: "material", h: "1. which one carries the most of the style?" },
           { k: "structure", h: "2. which one is still the most recognisable?" },
         ],
       };
-      // data key stays "material", the page says style
+      // the data key stays "material"; the page says "style"
       const GOAL = {
         A: "transfer the timbre of the style onto the reference, while keeping the reference's structure and identity.",
         B: "rank the following sounds in order.",
@@ -300,37 +332,30 @@
       };
       const stage = $("stage"), counter = $("counter"), pfill = $("pfill"), nextBtn = $("next"), backBtn = $("back"), note = $("note");
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  PARTICIPANT ID
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      // prolific sends PROLIFIC_PID and gets the code, anyone else gets a random id put in the url
-      // (cause a reload has to keep it) and the raffle instead
+      // a visitor without ?pid= gets a random id written into the URL, so a reload keeps it
       const url = new URL(location.href);
-      const prolificPid = url.searchParams.get("PROLIFIC_PID");
-      let pid = prolificPid || url.searchParams.get("pid");
+      let pid = url.searchParams.get("pid");
       if (!pid) {
         pid = "anon-" + Math.random().toString(36).slice(2, 10);
         url.searchParams.set("pid", pid);
         history.replaceState(null, "", url);
       }
-      const KEY = "dafx_listen_ranks_" + pid;   // new key name, a run saved by an older page must not resume here
+      const KEY = "dafx_listen_core_" + pid;   // new key: a saved run from an older page cannot resume here
+      // ?dev=1: review mode. Next is never gated and Enter presses it, so the author can run through
+      // all pages in a minute. Never used by participants. With real endpoints set, a dev run posts after every page
+      // like any other: use a claude-test-* pid. Enter on a button is that button's own (a play button must not page on).
+      const DEV = false;   // review mode is switched off on the public page
+      if (DEV) document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.defaultPrevented && !e.target.closest?.("button")) nextBtn.click(); });
+      // dev_key.json names the conditions; it is NOT deployed (see README), so the page only ever shows codes to participants
+      let DEV_KEY = {};
+      if (DEV) fetch("dev_key.json", { cache: "no-store" }).then((r) => r.json()).then((k) => (DEV_KEY = k)).catch(() => {});
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  ORDER AND SHUFFLING
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // HASH
-      // FNV-1a of a string, seeds every shuffle from the pid alone
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // FNV-1a + mulberry32: page order and row order must be reproducible from the pid alone.
       function hash(s) {
         let h = 2166136261;
         for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
         return h >>> 0;
       }
-
-      // RNG
-      // mulberry32, same pid same page and row order on every visit
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function rng(seed) {
         return () => {
           seed = (seed + 0x6d2b79f5) | 0;
@@ -339,10 +364,6 @@
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       }
-
-      // SHUFFLE
-      // fisher-yates on a copy, the trial list stays as loaded
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function shuffle(arr, rand) {
         const a = arr.slice();
         for (let i = a.length - 1; i > 0; i--) {
@@ -352,48 +373,71 @@
         return a;
       }
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  SAVED STATE
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // FRESH
-      // empty run. S.pages keeps every visited page by id already in the logged shape,
-      // back / forward / reload just read it again, payload.pages gets built from it at the end
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // S.i indexes PAGES: the core pages (block A, then block B), then the optional extra pages; S.step is the block A
+      // question on screen (0..2). S.pages holds each visited page's state by page id, already in the logged shape, so
+      // back / forward / reload restore it; S.done lists the finished pages, the only ones a post carries.
+      // S.extra: the extra pages were taken (the end screen offers them once). S.seq numbers the posts.
       function fresh() {
         return {
-          screen: "intro", i: 0, raffle_sent: false, pages: {},
-          payload: { pid, prolific: !!prolificPid, started_at: null, finished_at: null, background: null, comment: "", pages: [] },
+          screen: "intro", i: 0, step: 0, seq: 0, done: [], extra: false, raffle_sent: false, pages: {},
+          payload: { pid, started_at: null, finished_at: null, background: null, comment: "" },
         };
       }
       let S;
       try {
-        S = JSON.parse(localStorage.getItem(KEY)) || fresh();
+        S = DEV ? fresh() : (JSON.parse(localStorage.getItem(KEY)) || fresh());   // dev mode never resumes: a reload starts over
       } catch (e) {
         S = fresh();
       }
-
-      // SAVE
-      // whole state to localStorage on every change, quiet if storage is blocked
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function save() {
         try {
           localStorage.setItem(KEY, JSON.stringify(S));
         } catch (e) {}
       }
 
-      let PAGES = [], FIRST_REF = "";
+      // N: the core pages every participant does (CORE.A from block A, then CORE.B from block B); the rest are extras
+      const CORE = { A: 5, B: 3 };
+      let PAGES = [], N = 0, FIRST_REF = "";
       let onNext = null, onBack = null;
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  SCREEN BITS
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      // The one sound player. A click always starts its sound from the top, also while it plays, and stops whichever
+      // other sound plays. (The native <audio controls> toggled: a click on a playing sound paused it, and a paused
+      // sound resumed mid-clip.) One Audio per button, made per screen; show() stops the sound of the old screen.
+      let cur = null;
+      function stopSound() {
+        if (!cur) return;
+        cur.a.pause();
+        cur.b.classList.remove("on");
+        cur.b.style.setProperty("--p", 0);
+        cur = null;
+      }
+      const pl = (k, src, label) => `<button class="pl" type="button" data-k="${k}" data-src="${src}" aria-label="play ${label}">
+        <span class="ic"></span><span class="trk"><i></i></span><span class="lb"></span></button>`;
+      function wire(root, played) {
+        root.querySelectorAll(".pl").forEach((b) => {
+          const a = new Audio(b.dataset.src);
+          a.preload = "auto";
+          a.addEventListener("ended", () => cur?.a === a && stopSound());
+          b.addEventListener("click", () => {
+            if (cur?.a !== a) {
+              stopSound();
+              cur = { a, b };
+              b.classList.add("on");
+            }
+            a.currentTime = 0;
+            a.play().catch(() => cur?.a === a && stopSound());   // a play cut short by the next click rejects: ignore
+            played(b.dataset.k);
+          });
+        });
+      }
+      (function progress() {
+        if (cur) cur.b.style.setProperty("--p", cur.a.currentTime / cur.a.duration || 0);
+        requestAnimationFrame(progress);
+      })();
 
-      // SHOW
-      // swap the stage for a new screen and reset the buttons. hands back a fresh root
-      // so the screen's listeners die with it instead of piling up on #stage
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // Returns a fresh root so per-screen listeners die with the screen instead of piling up on #stage.
       function show(html, label, frac, btn) {
+        stopSound();
         const root = el("div", null, html);
         stage.replaceChildren(root);
         counter.textContent = label;
@@ -401,7 +445,7 @@
         nextBtn.textContent = btn || "next →";
         nextBtn.disabled = true;
         nextBtn.style.display = "";
-        backBtn.style.display = "none";
+        backBtn.style.display = "none";   // renderPage shows it where there is somewhere to go back to
         onBack = null;
         $("actions").style.display = "";
         note.textContent = "";
@@ -409,39 +453,42 @@
         return root;
       }
 
-      // worded as in the intro, block A pages repeat them as a small reminder
-      const ASK = [
-        ["style?", "how much of the style does it carry?"],
-        ["recognisable?", "can you still recognise the reference sound in it?"],
-        ["quality:", "is it worse, the same or better than the reference and style recordings?"],
-      ];
-      const asks = ASK.map(([t, q]) => `<li><b>${t}</b> ${q}</li>`).join("");
+      // the three block A questions, listed in the intro from the same list the pages ask them from
+      const asks = SCALES.A.map((sc) => `<li><b style="color:${sc.c};margin-right:6px">${sc.h}</b> ${sc.q}</li>`).join("");
 
       const ends = (sc) => `<span class="ends"><span>${sc.ends[0]}</span><span>${sc.ends[1]}</span></span>`;
-      // 1-5 scales are dots (end words only show in the narrow layout), the rest pills
-      const buttons = (name, sc) => `${sc.ends ? `<div>${ends(sc)}` : ""}<div class="${sc.ends ? "dots" : "words"}">${sc.words
-        .map((w, n) => `<label><input type="radio" name="${name}" value="${sc.v0 + n}"><span>${w}</span></label>`).join("")}</div>${sc.ends ? "</div>" : ""}`;
+      // a 1-7 scale: seven dots with their end words (in the cell only in the narrow layout; wide, the header has them)
+      // the favourite step's control for test j: a radio-style pill with the word on it
+      const fav = (cond) => `<label class="fav"><input type="radio" name="pick" value="${cond}"><span><i></i>favourite</span></label>`;
+      const dots = (name, sc) => `<div>${ends(sc)}<div class="dots">${[1, 2, 3, 4, 5, 6, 7]
+        .map((v) => `<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join("")}</div></div>`;
 
-      // block B: sound A..C = j-th test in the page's order. one fixed player each, the lanes only get a
-      // letter bubble with no sound of its own, the accent ties the two together
+      // block B: sound A..C is the j-th test in the page's shuffled order. Each has one fixed player on top; in each
+      // lane it is a letter bubble (no sound of its own) that starts in the tray. The letter's accent links the two.
       const ACC = ["var(--blue)", "var(--lav)", "var(--mauve)"];
-      const player = (it, j) => `<div class="vid"><div class="name">sound <span class="let" style="--c:${ACC[j]}">${"ABC"[j]}</span> <b data-m="${j}"></b></div>
-        <audio controls controlslist="nodownload noplaybackrate" preload="auto" data-k="${j}" src="${it.test}"></audio></div>`;   // no ⋮ menu cause a third of the width needs the room
+      const player = (it, j) => `<div class="vid"><div class="name">sound <span class="let" style="--c:${ACC[j]}">${"ABC"[j]}</span> <b data-m="${j}"></b>${DEV ? `<span class="dev">${DEV_KEY[it.cond] || it.cond}</span>` : ""}</div>
+        ${pl(j, it.test, "sound " + "ABC"[j])}</div>`;
       const card = (j) => `<div class="card" tabindex="0" data-j="${j}" style="--c:${ACC[j]}" aria-label="sound ${"ABC"[j]}">${"ABC"[j]}</div>`;
       const lane = (sc) => `<div class="lane" data-k="${sc.k}"><div class="ltitle">${sc.h}</div>
         <div class="scale"><span class="lend">least</span><div class="slots">${[0, 1, 2].map((s) =>
           `<div class="slot" tabindex="0" data-s="${s}" aria-label="${["least", "middle", "most"][s]}"></div>`).join("")}</div><span class="lend">most</span></div>
         <div class="tray" tabindex="0" aria-label="not placed">${[0, 1, 2].map(card).join("")}</div></div>`;
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  INTRO
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // RENDER INTRO
-      // consent, what the study is about, one sound to set the volume. raffle lines only without prolific
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderIntro() {
         const c = CONSENT_INFO;
+        // the ethics commission's participant-information template, one entry per question; shown openly, in small type
+        const INFO = [
+          ["what is investigated and how?", "we compare several methods that transfer the style of one sound recording onto another sound effect. you listen to short sounds and rate them; your ratings tell us how well each method works. there is no direct benefit for you; the results support research on tools for sound design."],
+          ["who can participate?", "anyone aged 18 or older who has headphones."],
+          ["what am i supposed to do?", "listen to the sounds on 8 pages and answer the questions on each page. this takes about 10 minutes, in one sitting, on your own device. at the end you can rate up to 4 more pages if you like."],
+          ["what are my rights?", "your participation is voluntary. you can withdraw at any time, without giving reasons and without any disadvantage, by closing the page. your answers are saved after every page; the answers you gave up to then are kept. they carry no name and cannot be traced back to you, so they cannot be deleted afterwards."],
+          ["what risks and benefits can i expect?", "no risks beyond everyday listening over headphones. the sounds are short game sound effects and some are noisy, so please set a comfortable volume first."],
+          ["will i be compensated?", "there is no payment. if you wish, you can enter a raffle for one 20 chf galaxus gift card at the end."],
+          ["what data is collected from me and how is it used?", "your ratings and rankings, the time spent and the number of plays on each page, one question on your background, an optional comment and a random id. we do not ask for your name and do not store your ip address. your progress is kept in your browser so that a reload does not lose it. only if you enter the raffle: your first name and email, used to contact the winner, stored in a separate file that cannot be linked to your answers, and deleted after the draw. the data is stored in google sheets under the researcher's eth account; only the researcher has access. results are published in a scientific paper in aggregated form, so that no conclusions about individuals can be drawn. anonymised data may be published for further use (e.g. in a scientific data repository). no data is shared exclusively with third parties."],
+          ["who is funding the study?", c.funding],
+          ["who reviewed the study?", `this study was reviewed and approved by the eth zurich ethics commission under application number ${c.ethics}.`],
+          ["contact", `${c.researcher}, ${c.institution}, ${c.contact}. if you would like to hear about the results, write to this address. data protection officer eth zurich: tomislav mitar (tomislav.mitar@sl.ethz.ch). complaints: the secretariat of the eth zurich ethics commission, ethics@sl.ethz.ch or 0041 44 632 85 72.`],
+        ];
         show(`
           <div class="consent">
             <div class="slab">welcome to our user study</div>
@@ -453,21 +500,28 @@
               <li><b>style:</b> a recording of the new material or style.</li>
               <li><b>test sounds:</b> attempts to give the reference audio the new style.</li>
             </ul>
-            <p>for each test sound we will ask you three questions:</p>
+            <p>on each page we ask you four questions about the test sounds, one question at a time:</p>
             <ul>${asks}</ul>
-            <p>then pick the best one on the page: the test sound that does the job best overall.</p>
             <p>this study has 2 parts and takes approximately 10 minutes</p>
-            ${prolificPid ? "" : `<p><b>a 20 chf galaxus gift card will be raffled among participants. (optional participation)</b></p>`}
+            <p><b>a 20 chf galaxus gift card will be raffled among participants. (optional participation)</b></p>
             <p>please do the study in a quiet place with good headphones. play this sound and set a comfortable volume:</p>
-            <audio controls preload="auto" src="${FIRST_REF}"></audio>
-            <p>by taking part you agree that we process your answers anonymously and for academic purposes only: this research and any resulting publication, reported in aggregated form. participation is voluntary and you can stop at any time by closing the page.${prolificPid ? ""
-              : " the optional raffle asks for your first name and email only to contact the winner; they are stored apart from your answers and deleted after the draw."}</p>
+            ${pl("volume", FIRST_REF, "the volume sound")}
+            <div class="slab info-slab">study information</div>
+            <ul class="info">${INFO.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join("")}</ul>
+            <p>by ticking the box i confirm that:</p>
+            <ul>
+              <li>i have read and understood the study information.</li>
+              <li>i take part voluntarily.</li>
+              <li>i agree that the data described above is collected and used as described.</li>
+              <li>i know that the data may be published in anonymised form.</li>
+              <li>i know that i can stop at any time.</li>
+            </ul>
             <label class="agree">
               <input type="checkbox" id="agree-box">
               <span>i agree to take part, and i am wearing headphones.</span>
             </label>
-            <p class="meta">researcher: ${c.researcher}, ${c.institution} · contact: ${c.contact}</p>
           </div>`, "consent", 0, "continue →");
+        wire(stage, () => {});
         $("agree-box").addEventListener("change", (e) => (nextBtn.disabled = !e.target.checked));
         onNext = () => {
           S.payload.started_at = new Date().toISOString();
@@ -475,79 +529,84 @@
         };
       }
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  STUDY PAGES
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // RENDER PAGE
-      // one pair per page, reference and style on top, tests below in a per-pid per-page order.
-      // block A gets the rating table and the pick, block B three players and the lanes
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // One pair per page: reference and style on top, the tests below in a per-pid, per-page order. Block A asks its
+      // four questions one at a time under the players (S.step); the players stay. The page's state lives in
+      // S.pages[id] and is saved on every change, so back, forward and reload restore it.
       function renderPage() {
-        const pg = PAGES[S.i], isB = pg.block === "B";
-        const scales = SCALES[pg.block];
-        const pickOn = !isB;
+        const pg = PAGES[S.i], isB = pg.block === "B", extra = S.i >= N;
         const items = shuffle(pg.items, rng(hash(pid + ":" + pg.id)));
-        // items in screen order, pick is the picked row's cond
+        // items in the order shown on screen; pick is the picked row's cond; position counts core and extras on
         const st = (S.pages[pg.id] ||= {
-          page: pg.id, block: pg.block, pair: pg.pair, plays_ref: 0, plays_material: 0, time_ms: 0, pick: null,
+          page: pg.id, block: pg.block, pair: pg.pair, position: S.i + 1, extra,
+          plays_ref: 0, plays_material: 0, time_ms: 0, pick: null,
           items: items.map((it) => ({
             page: pg.id, block: pg.block, pair: pg.pair, cond: it.cond, material: null, structure: null, quality: null, plays: 0,
           })),
         });
-        const rows = isB ? "" : items.map((it, j) => `
-            <div class="trow">
-              <div class="tcell"><span class="tname">test ${j + 1} <b data-m="${j}"></b></span>
-                <audio controls preload="auto" data-k="${j}" src="${it.test}"></audio></div>
-              ${scales.map((sc) => `<div class="cell" data-l="${sc.h}" title="${sc.q}">${buttons(j + "_" + sc.k, sc)}</div>`).join("")}
-              ${pickOn ? `<div class="cell" data-l="best"><div class="dots"><label><input type="radio" name="pick" value="${it.cond}"><span>✓</span></label></div></div>` : ""}
-            </div>`).join("");
+        const devTag = (it) => (DEV ? `<span class="tname" style="color:var(--lav);width:auto">${DEV_KEY[it.cond] || it.cond}</span>` : "");
+        // block A: the answer cells are filled per question by draw()
         const body = isB
-          ? `<div class="vids three">${items.map(player).join("")}</div>` + scales.map(lane).join("")
-          : `<div class="rows" style="--n:${scales.length + pickOn}">
-              <div class="trow thead"><span></span>${scales.map((sc) => `<span title="${sc.q}">${sc.h}${sc.ends ? ends(sc) : `<span class="sub">${sc.sub}</span>`}</span>`).join("")}${pickOn ? `<span>best</span>` : ""}</div>
-              ${rows}
-            </div>`;
+          ? `<div class="vids three">${items.map(player).join("")}</div>` + SCALES.B.map(lane).join("")
+          : `<div class="qa" id="qa"><div class="qhead"><p class="stmt" id="qtext"></p><span class="qk" id="qk"></span></div>
+            <div class="rows">
+              <div class="trow thead"><span></span><span id="hends"></span></div>
+              ${items.map((it, j) => `
+              <div class="trow">
+                <div class="tcell"><span class="tname">test ${j + 1} <b data-m="${j}"></b></span>${devTag(it)}${pl(j, it.test, "test " + (j + 1))}</div>
+                <div class="cell sc" data-j="${j}"></div>
+              </div>`).join("")}
+            </div></div>`;
         const root = show(`
           <p class="goal"><b>goal:</b> ${GOAL[pg.block]}</p>
-          ${isB ? "" : `<ul class="ask">${asks}</ul>`}
           <div class="vids">
-            <div class="vid"><div class="name">reference <b data-m="ref"></b></div>
-              <audio controls preload="auto" data-k="ref" src="${pg.ref}"></audio></div>
-            <div class="vid"><div class="name">style <b data-m="material"></b></div>
-              <audio controls preload="auto" data-k="material" src="${pg.material}"></audio></div>
+            <div class="vid"><div class="name">reference <b data-m="ref"></b></div>${pl("ref", pg.ref, "reference")}</div>
+            <div class="vid"><div class="name">style <b data-m="material"></b></div>${pl("material", pg.material, "style")}</div>
           </div>
           ${body}`,
-          `page ${S.i + 1} of ${PAGES.length}`, S.i / (PAGES.length - 1));
+          extra ? `extra page ${S.i - N + 1} of ${PAGES.length - N}` : `page ${S.i + 1} of ${N}`, 0);
         const tick = (k) => root.querySelectorAll(`[data-m="${k}"]`).forEach((b) => (b.textContent = "✓"));
 
-        // put back what the page already has, B lanes get drawn in lanes()
-        st.items.forEach((o, j) => {
-          if (!isB) scales.forEach((sc) => o[sc.k] != null && (root.querySelector(`input[name="${j}_${sc.k}"][value="${o[sc.k]}"]`).checked = true));
-          if (o.plays) tick(j);
-        });
-        if (st.pick != null) root.querySelector(`input[name=pick][value="${st.pick}"]`).checked = true;
+        // restore what this page already has: play ticks (B: the lanes, drawn below; A: the answers, in draw())
+        st.items.forEach((o, j) => o.plays && tick(j));
         if (st.plays_ref) tick("ref");
         if (st.plays_material) tick("material");
 
         const t0 = performance.now();
-        const leave = () => (st.time_ms += Math.round(performance.now() - t0));   // adds up over visits
-        const complete = () => st.plays_ref && st.plays_material && st.items.every((o) => o.plays)
-          && st.items.every((o) => scales.every((sc) => o[sc.k] != null)) && (!pickOn || st.pick != null);
-        const check = () => (nextBtn.disabled = !complete());
-        check();
-        // starting one pauses the rest, two sounds on top of each other can't be judged
-        const players = root.querySelectorAll("audio");
-        players.forEach((p) => p.addEventListener("play", () => {
-          players.forEach((o) => o !== p && o.pause());
-          const k = p.dataset.k;
+        const leave = () => (st.time_ms += Math.round(performance.now() - t0));   // accumulates over visits
+        // next: every sound on the page played once, and the question on screen answered (A's fourth: the pick)
+        const played = () => st.plays_ref && st.plays_material && st.items.every((o) => o.plays);
+        const answered = () => isB
+          ? st.items.every((o) => SCALES.B.every((sc) => o[sc.k] != null))
+          : SCALES.A[S.step].k === "pick" ? st.pick != null : st.items.every((o) => o[SCALES.A[S.step].k] != null);
+        const check = () => (nextBtn.disabled = !DEV && !(played() && answered()));
+        const draw = () => {
+          if (!isB) {
+            const sc = SCALES.A[S.step], isPick = sc.k === "pick";
+            $("qa").style.setProperty("--qc", sc.c);
+            $("qtext").innerHTML = `<b>${sc.h}</b>${sc.q}`;
+            $("qk").textContent = `question ${S.step + 1} of ${SCALES.A.length}`;
+            $("hends").innerHTML = isPick ? `<span class="one">pick one of the four</span>` : ends(sc);
+            root.querySelectorAll(".cell.sc").forEach((c) => {
+              const o = st.items[+c.dataset.j], v = isPick ? o.cond : o[sc.k];
+              c.dataset.l = isPick ? "pick one" : sc.h;
+              c.innerHTML = isPick ? fav(o.cond) : dots(c.dataset.j + "_" + sc.k, sc);
+              if (isPick ? st.pick === v : v != null) c.querySelector(`input[value="${v}"]`).checked = true;
+            });
+          }
+          const [k, n] = extra ? [S.i - N, PAGES.length - N] : [S.i, N];
+          pfill.style.width = (100 * (k + S.step / SCALES.A.length)) / n + "%";
+          backBtn.style.display = S.step > 0 || (S.i > 0 && S.i !== N) ? "" : "none";   // not back into the end screen
+          check();
+        };
+        draw();
+        wire(root, (k) => {
           if (k === "ref") st.plays_ref++;
           else if (k === "material") st.plays_material++;
           else st.items[+k].plays++;
           tick(k);
           save();
           check();
-        }));
+        });
         if (isB) lanes(root, st, () => (save(), check()));
         else root.addEventListener("change", (e) => {
           if (e.target.name === "pick") st.pick = e.target.value;
@@ -558,39 +617,40 @@
           save();
           check();
         });
-        if (S.i > 0) {
-          backBtn.style.display = "";
-          onBack = () => {
-            leave();
-            go("page", S.i - 1);
-          };
-        }
-        onNext = () => {
+        const last = isB ? 0 : SCALES.A.length - 1;
+        onBack = () => {
+          if (S.step > 0) return (S.step--, save(), draw());
           leave();
-          if (S.i + 1 < PAGES.length) return go("page", S.i + 1);
-          S.payload.pages = PAGES.map((p) => S.pages[p.id]);
-          S.payload.finished_at = new Date().toISOString();
-          go("background");
+          go("page", S.i - 1, PAGES[S.i - 1].block === "A" ? SCALES.A.length - 1 : 0);
+        };
+        // a finished page is saved to the sheet at once; the last core page leads to the background question, the
+        // last extra page straight to the end screen, which shows whether its post arrived
+        onNext = () => {
+          if (S.step < last) return (S.step++, save(), draw());
+          leave();
+          if (!S.done.includes(pg.id)) S.done.push(pg.id);
+          if (S.i === PAGES.length - 1) return (sendFinal(), go("end"));
+          send();
+          if (S.i === N - 1) {
+            S.payload.finished_at ??= new Date().toISOString();
+            return go("background");
+          }
+          go("page", S.i + 1);
         };
       }
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  BLOCK B LANES
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // LANES
-      // st.items[j][k] = slot of letter j on lane k (0 least .. 2 most), null while in the tray.
-      // drag it (pointer events so touch works too) or tap / enter the letter, then a slot or the tray
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // Block B lanes. The state is st.items[j][k]: the slot card j sits in on lane k (0 least .. 2 most), or null
+      // while it is in the tray, so a partial placement restores like any other answer. Three ways to move a card:
+      // drag it (pointer events, so touch works too), or tap / Enter it and then tap / Enter a slot or the tray.
       function lanes(root, st, changed) {
-        let sel = null, drag = null, dragged = false;   // sel: letter picked by tap or keys, {k, j}
+        let sel = null, drag = null, dragged = false;   // sel: the card picked by tap or keyboard, {k, j}
         const draw = () => root.querySelectorAll(".lane").forEach((ln) => {
           const k = ln.dataset.k, slots = ln.querySelectorAll(".slot");
           st.items.forEach((o, j) => (o[k] == null ? ln.querySelector(".tray") : slots[o[k]]).append(ln.querySelector(`.card[data-j="${j}"]`)));
           ln.classList.toggle("picking", sel?.k === k);
           ln.querySelectorAll(".card").forEach((c) => c.classList.toggle("sel", sel?.k === k && sel.j === +c.dataset.j));
         });
-        // one letter per slot so ranks can't tie: a taken slot swaps, or sends its letter back to the tray
+        // onto an occupied slot the cards swap; a card coming from the tray sends the one it displaces back there
         const place = (k, j, s) => {
           const from = st.items[j][k];
           if (s != null) st.items.forEach((o, i) => i !== j && o[k] === s && (o[k] = from));
@@ -617,7 +677,7 @@
           act(t);
           t.focus();   // a moved card loses focus
         });
-        // only a drag after a few px, until then it's still a tap
+        // a drag starts once the pointer has moved a few px; until then it may still be a tap
         root.addEventListener("pointerdown", (e) => {
           const c = e.target.closest(".card");
           dragged = false;
@@ -648,7 +708,7 @@
             drag.fly.remove();
             drag.c.classList.remove("lifted");
             drag.over?.classList.remove("over");
-            dragged = true;   // the click after this pointerup is no tap
+            dragged = true;   // the click that follows this pointerup is not a tap
             if (e.type === "pointerup" && drag.over)
               place(drag.c.closest(".lane").dataset.k, +drag.c.dataset.j, drag.over.classList.contains("slot") ? +drag.over.dataset.s : null);
           }
@@ -659,13 +719,6 @@
         draw();
       }
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  LAST SCREENS AND SENDING
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // RENDER BACKGROUND
-      // last question plus the optional comment. both come back on reload, the comment never gates send
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function renderBackground() {
         const opts = ["sound designer", "musician", "neither"];
         const root = show(`
@@ -676,6 +729,7 @@
           <div class="q"><p class="stmt">anything you want to tell us? (optional)</p>
             <textarea class="field" id="comment" rows="4" maxlength="1000"></textarea>
           </div>`, "almost done", 1, "send →");
+        // both restored on reload; the comment never gates send
         S.payload.comment ??= "";
         const box = $("comment");
         box.value = S.payload.comment;
@@ -690,60 +744,79 @@
           nextBtn.disabled = false;
           save();
         });
-        onNext = () => go("submit");
+        onNext = () => (sendFinal(), go("end"));
       }
 
-      // POST
-      // no-cors hides the response so only a network failure shows up. REPLACE_ME just logs it
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // no-cors hides the response, so only a network failure is detectable; that is what study1 did too.
+      // keepalive: a post started just before the tab closes still goes out
       async function post(endpoint, body, what) {
         if (endpoint === "REPLACE_ME") return console.warn(what + " endpoint not set; payload:", body);
         await fetch(endpoint, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(body),
         });
       }
 
-      // RENDER SUBMIT
-      // send the answers, next turns into retry if the network fails
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-      async function renderSubmit() {
-        show(`<div class="done"><div class="spin" id="spin"></div><h2>almost done</h2><p>sending your answers… please don't close this tab.</p></div>`,
-          "sending", 1, "retry");
-        nextBtn.style.display = "none";
-        onNext = renderSubmit;
-        try {
-          await post(ENDPOINT, S.payload, "answers");
-          go("end");
-        } catch (err) {
-          $("spin").remove();
-          nextBtn.style.display = "";
-          nextBtn.disabled = false;
-          note.textContent = "could not send. check your connection and retry";
-        }
+      // Every post carries everything so far: the sheet keeps one row per pid and overwrites it, so a lost post is
+      // made good by the next one. seq lets the sheet ignore an older post that arrives after a newer one.
+      const answers = () => ({
+        ...S.payload, seq: ++S.seq, pages: PAGES.filter((p) => S.done.includes(p.id)).map((p) => S.pages[p.id]),
+      });
+      // after a page: fire and forget, the participant moves on at once
+      function send() {
+        post(ENDPOINT, answers(), "answers").catch(() => {});
+        save();
       }
 
-      // RENDER END
-      // thanks, then the prolific code or the raffle button
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // The last post (after the background screen, after the last extra page) runs in the background too; the end screen
+      // shows its state. Only the newest one counts: an older one still in flight is left to finish but no longer reported.
+      // S.unsaved survives a reload, so an end screen reached again without a confirmed post sends once more.
+      let flight = null, fstate = "saved";   // fstate: saving | saved | failed
+      function sendFinal() {
+        S.unsaved = true;
+        const p = (flight = post(ENDPOINT, answers(), "answers"));
+        save();
+        fstate = "saving";
+        p.then(() => flight === p && ((S.unsaved = false), save(), (fstate = "saved")))
+          .catch(() => flight === p && (fstate = "failed"))
+          .finally(() => flight === p && drawStatus());
+        drawStatus();
+      }
+      function drawStatus() {
+        const st = $("status");
+        if (!st) return;
+        st.innerHTML = {
+          saving: "saving your answers…",
+          saved: "your answers are saved. you can close this tab.",
+          failed: `could not save. check your connection <button class="btn ghost" id="retry" style="margin-left:10px">retry</button>`,
+        }[fstate];
+        $("retry")?.addEventListener("click", sendFinal);
+      }
+
+      // the extra pages are offered once: taken, the end screen comes back without the offer
       function renderEnd() {
-        const extra = S.payload.prolific
-          ? `<p>completion code: <span class="code">${PROLIFIC_CODE}</span></p>`
-          : S.raffle_sent
-            ? `<p>you are in the draw.</p>`
-            : `<button class="btn ghost" id="raffle">enter the raffle (20 chf galaxus gift card)</button>`;
-        show(`<div class="done"><h2>thank you :)</h2><p>thank you, your answers were sent.</p>${extra}
-          <p class="note">you can close this tab.</p></div>`, "done", 1);
+        const raffle = S.raffle_sent
+          ? `<p>you are in the draw.</p>`
+          : `<button class="btn ghost" id="raffle">enter the raffle (20 chf galaxus gift card)</button>`;
+        const more = PAGES.length - N;
+        const offer = S.extra ? "" : `<div class="more"><p>want to rate a few more? ${more} more pages (optional)</p>
+          <button class="btn ghost" id="more">rate ${more} more pages →</button></div>`;
+        show(`<div class="done"><h2>thank you :)</h2><p>thank you for taking part.</p>${raffle}${offer}
+          <p class="note" id="status" style="margin-top:22px"></p></div>`, "done", 1);
         $("actions").style.display = "none";
+        if (S.unsaved && !flight) sendFinal();   // a reload before the last post was confirmed
+        else drawStatus();
         if ($("raffle")) $("raffle").addEventListener("click", () => go("raffle"));
+        if ($("more")) $("more").addEventListener("click", () => {
+          S.extra = true;
+          go("page", N);
+        });
       }
 
-      // RENDER RAFFLE
-      // name and email live only in these inputs and the request, never in S or localStorage,
-      // so they can't end up next to the answers
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
+      // The name and email live only in these inputs and the raffle request: never in S, the answers or localStorage.
       function renderRaffle() {
         show(`
           <div class="slab">raffle</div>
@@ -768,29 +841,18 @@
         };
       }
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  STUDY   °:•.🐠*.•🪸.•:°
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-
-      // GO
-      // move to a screen, save, draw it
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
-      function go(screen, i = 0) {
+      function go(screen, i = 0, step = 0) {
         S.screen = screen;
         S.i = i;
+        S.step = step;
         save();
         render();
       }
-
-      // RENDER
-      // S.screen -> its render function
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
       function render() {
         ({
           intro: renderIntro,
           page: renderPage,
           background: renderBackground,
-          submit: renderSubmit,
           end: renderEnd,
           raffle: renderRaffle,
         })[S.screen]();
@@ -801,16 +863,21 @@
       });
       backBtn.addEventListener("click", () => onBack && onBack());
 
-      // A then B (B last so the ranking doesn't prime the ratings), each in its own pid order.
-      // every B pair is also an A pair, so if the seam repeats a reference B rotates by one
-      fetch("trials.json", { cache: "no-store" })   // never a stale trial list from cache
+      // Block A, then block B (B last so A is not primed by the amount pages), each block in its own pid-seeded order.
+      // The core is the first CORE.A of A and the first CORE.B of B; the rest, in the same order, are the extras. Every B
+      // pair is also an A pair: if the last core A page and the first B page share a reference, B is rotated by one so the
+      // same sounds never come twice in a row; the extra A pages likewise, against the extra B page.
+      fetch("trials.json", { cache: "no-store" })   // an older cached trial list must never load
         .then((r) => r.json())
         .then(({ pages }) => {
-          FIRST_REF = pages[0].ref;   // intro volume sound
+          FIRST_REF = pages[0].ref;   // the intro's volume-setting sound
           const A = shuffle(pages.filter((p) => p.block === "A"), rng(hash(pid + ":A")));
           let B = shuffle(pages.filter((p) => p.block === "B"), rng(hash(pid + ":B")));
-          if (B[0].ref === A[A.length - 1].ref) B = [...B.slice(1), B[0]];
-          PAGES = [...A, ...B];
+          if (B[0].ref === A[CORE.A - 1].ref) B = [...B.slice(1), B[0]];
+          let xA = A.slice(CORE.A);
+          if (B[CORE.B] && xA.at(-1).ref === B[CORE.B].ref) xA = [xA.at(-1), ...xA.slice(0, -1)];
+          PAGES = [...A.slice(0, CORE.A), ...B.slice(0, CORE.B), ...xA, ...B.slice(CORE.B)];
+          N = CORE.A + CORE.B;
           render();
         })
         .catch((err) => {
@@ -818,9 +885,7 @@
         });
 
 
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
-      //  BACKGROUND ANIMATION
-      // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞 //
+      // Drifting node background from study1.html, trimmed.
       (function () {
         const cv = $("bg"), ctx = cv.getContext("2d");
         const reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -828,10 +893,6 @@
           [0.9, 0.66], [0.38, 0.84], [0.66, 0.82], [0.22, 0.4], [0.86, 0.4], [0.5, 0.12], [0.14, 0.9], [0.88, 0.88]];
         const rnd = () => Math.random() * 2 - 1;
         let w, h, nodes = [];
-
-        // SIZE
-        // fit the canvas to the window (dpr capped at 2) and lay the nodes out again
-        // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
         function size() {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           w = window.innerWidth;
@@ -843,10 +904,6 @@
         }
         size();
         window.addEventListener("resize", size);
-
-        // FRAME
-        // drift the nodes, link the close ones, pulse the glow. reduced motion gets one still frame
-        // 𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞𓆝 𓆟 𓆞
         function frame(t, move) {
           if (move)
             for (const n of nodes) {
