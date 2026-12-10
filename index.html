@@ -226,11 +226,21 @@
       .consent li::before { content: "·"; position: absolute; left: 2px; color: var(--lav); }
       .consent li b { color: var(--lav); font-weight: 500; }
       .consent .pl { margin: 2px 0 12px; }
-      /* the ethics template's study information: all on screen, but smaller and quieter than the task text */
-      .consent .info-slab { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
-      .consent .info li { font-size: 11.5px; line-height: 1.5; margin-bottom: 8px; }
-      .consent .info li b { display: block; font-weight: 400; }
       .consent p b { color: var(--text); font-weight: 500; }
+      /* screen 1, the ethics template's information and consent: sentence case, body size, a calm document */
+      .doc { max-width: 66ch; font-size: 14px; line-height: 1.7; color: var(--text); text-transform: none; }
+      .doc h2 { font-size: 19px; font-weight: 500; line-height: 1.35; margin-bottom: 14px; color: var(--text); }
+      .doc .facts { margin-bottom: 22px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+      .doc .facts div { margin-bottom: 2px; }
+      .doc .facts b { color: var(--text); font-weight: 500; }
+      .doc p { margin-bottom: 14px; }
+      .doc h3 { font-size: 14px; font-weight: 500; color: var(--lav); margin: 24px 0 4px; }
+      .doc h3 + p { color: #cfc9e2; }
+      .doc .confirm { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+      .doc ul { list-style: none; margin: 0 0 6px; }
+      .doc li { margin-bottom: 6px; padding-left: 18px; position: relative; }
+      .doc li::before { content: "·"; position: absolute; left: 4px; color: var(--lav); }
+      .doc .agree span { font-size: 14px; }
       .agree {
         display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 14px 16px;
         border: 1px solid var(--line-2); border-radius: 12px; cursor: pointer; transition: 0.16s;
@@ -303,7 +313,7 @@
       };
 
       // the questions per block. A: key, label, question, end words of the 1-7 scale (none: the favourite pick, one of
-      // the four), accent; asked one at a time, in this order, and listed in the intro from this same list.
+      // the four), accent; asked one at a time, in this order, and listed on the "how it works" screen from this same list.
       // B: key and lane title; the value is the slot a sound is dragged to, 0 least .. 2 most
       const SCALES = {
         A: [
@@ -313,8 +323,8 @@
           { k: "pick", h: "favourite", q: "which one does the job best overall: it carries the style and you can still recognise the reference?", c: "var(--peach)" },
         ],
         B: [
-          { k: "material", h: "1. which one carries the most of the style?" },
-          { k: "structure", h: "2. which one is still the most recognisable?" },
+          { k: "material", h: "1. rank them by how much of the style they carry." },
+          { k: "structure", h: "2. rank them by how recognisable the reference sound is." },
         ],
       };
       // the data key stays "material"; the page says "style"
@@ -379,7 +389,7 @@
       // S.extra: the extra pages were taken (the end screen offers them once). S.seq numbers the posts.
       function fresh() {
         return {
-          screen: "intro", i: 0, step: 0, seq: 0, done: [], extra: false, raffle_sent: false, pages: {},
+          screen: "consent", i: 0, step: 0, seq: 0, done: [], extra: false, raffle_sent: false, pages: {}, agree: false,
           payload: { pid, started_at: null, finished_at: null, background: null, comment: "" },
         };
       }
@@ -389,6 +399,9 @@
       } catch (e) {
         S = fresh();
       }
+      // a state saved by the page with one intro screen resumes on screen 1 (its tick was never stored); later screens resume as they were
+      delete S.phones;   // a tick saved by the page that had a second checkbox on screen 2; no longer used
+      if (!["consent", "howto", "page", "background", "end", "raffle"].includes(S.screen)) S.screen = "consent";
       function save() {
         try {
           localStorage.setItem(KEY, JSON.stringify(S));
@@ -453,7 +466,7 @@
         return root;
       }
 
-      // the three block A questions, listed in the intro from the same list the pages ask them from
+      // the four block A questions, listed on the "how it works" screen from the same list the pages ask them from
       const asks = SCALES.A.map((sc) => `<li><b style="color:${sc.c};margin-right:6px">${sc.h}</b> ${sc.q}</li>`).join("");
 
       const ends = (sc) => `<span class="ends"><span>${sc.ends[0]}</span><span>${sc.ends[1]}</span></span>`;
@@ -474,21 +487,59 @@
           `<div class="slot" tabindex="0" data-s="${s}" aria-label="${["least", "middle", "most"][s]}"></div>`).join("")}</div><span class="lend">most</span></div>
         <div class="tray" tabindex="0" aria-label="not placed">${[0, 1, 2].map(card).join("")}</div></div>`;
 
-      function renderIntro() {
+      // Screen 1: the ethics commission's participant information and consent, in sentence case. Its tick is kept in S.agree.
+      function renderConsent() {
         const c = CONSENT_INFO;
-        // the ethics commission's participant-information template, one entry per question; shown openly, in small type
         const INFO = [
-          ["what is investigated and how?", "we compare several methods that transfer the style of one sound recording onto another sound effect. you listen to short sounds and rate them; your ratings tell us how well each method works. there is no direct benefit for you; the results support research on tools for sound design."],
-          ["who can participate?", "anyone aged 18 or older who has headphones."],
-          ["what am i supposed to do?", "listen to the sounds on 8 pages and answer the questions on each page. this takes about 15 minutes, in one sitting, on your own device. at the end you can rate up to 4 more pages if you like."],
-          ["what are my rights?", "your participation is voluntary. you can withdraw at any time, without giving reasons and without any disadvantage, by closing the page. your answers are saved after every page; the answers you gave up to then are kept. they carry no name and cannot be traced back to you, so they cannot be deleted afterwards."],
-          ["what risks and benefits can i expect?", "no risks beyond everyday listening over headphones. the sounds are short game sound effects and some are noisy, so please set a comfortable volume first."],
-          ["will i be compensated?", "there is no payment. if you wish, you can enter a raffle for one 20 chf galaxus gift card at the end."],
-          ["what data is collected from me and how is it used?", "your ratings and rankings, the time spent and the number of plays on each page, one question on your background, an optional comment and a random id. we do not ask for your name and do not store your ip address. your progress is kept in your browser so that a reload does not lose it. only if you enter the raffle: your first name and email, used to contact the winner, stored in a separate file that cannot be linked to your answers, and deleted after the draw. the data is stored in google sheets under the researcher's eth account; only the researcher has access. results are published in a scientific paper in aggregated form, so that no conclusions about individuals can be drawn. anonymised data may be published for further use (e.g. in a scientific data repository). no data is shared exclusively with third parties."],
-          ["who is funding the study?", c.funding],
-          ["who reviewed the study?", `this study was reviewed and approved by the eth zurich ethics commission under application number ${c.ethics}.`],
-          ["contact", `${c.researcher}, ${c.institution}, ${c.contact}. if you would like to hear about the results, write to this address. data protection officer eth zurich: tomislav mitar (tomislav.mitar@sl.ethz.ch). complaints: the secretariat of the eth zurich ethics commission, ethics@sl.ethz.ch or 0041 44 632 85 72.`],
+          ["What is investigated and how?", "We compare several methods that transfer the style of one sound recording onto another sound effect. You listen to short sounds and rate them; your ratings tell us how well each method works. There is no direct benefit for you; the results support research on tools for sound design."],
+          ["Who can participate?", "Anyone aged 18 or older who has headphones."],
+          ["What am I supposed to do?", "Listen to the sounds on 8 pages and answer the questions on each page. This takes about 15 minutes, in one sitting, on your own device. At the end you can rate up to 4 more pages if you like."],
+          ["What are my rights?", "Your participation is voluntary. You can withdraw at any time, without giving reasons and without any disadvantage, by closing the page. Your answers are saved after every page; the answers you gave up to then are kept. They carry no name and cannot be traced back to you, so they cannot be deleted afterwards."],
+          ["What risks and benefits can I expect?", "No risks beyond everyday listening over headphones. The sounds are short game sound effects and some are noisy, so please set a comfortable volume first."],
+          ["Will I be compensated?", "There is no payment. If you wish, you can enter a raffle for one 20 CHF Galaxus gift card at the end."],
+          ["What data is collected from me and how is it used?", "Your ratings and rankings, the time spent and the number of plays on each page, one question on your background, an optional comment and a random ID. We do not ask for your name and do not store your IP address. Your progress is kept in your browser so that a reload does not lose it. Only if you enter the raffle: your first name and email, used to contact the winner, stored in a separate file that cannot be linked to your answers, and deleted after the draw. The data is stored in Google Sheets under the researcher's ETH account; only the researcher has access. Results are published in a scientific paper in aggregated form, so that no conclusions about individuals can be drawn. Anonymised data may be published for further use (e.g. in a scientific data repository). No data is shared exclusively with third parties."],
+          ["Who is funding the study?", c.funding],
+          ["Who reviewed the study?", `This study was reviewed and approved by the ETH Zürich Ethics Commission under application number ${c.ethics}.`],
+          ["Complaints office", "The secretariat of the ETH Zürich Ethics Commission is available to help you with complaints in connection with your participation in the study. Contact: ethics@sl.ethz.ch or 0041 44 632 85 72."],
         ];
+        show(`
+          <div class="doc">
+            <h2>Listening test on style transfer for sound effects</h2>
+            <div class="facts">
+              <div><b>Place and time:</b> online, at a time of your choice</div>
+              <div><b>Contact person:</b> ${c.researcher}, ${c.institution}, ${c.contact}</div>
+              <div><b>Data Protection Officer ETH Zürich:</b> Tomislav Mitar (tomislav.mitar@sl.ethz.ch)</div>
+            </div>
+            <p>We would like to ask you if you are willing to participate in our research project. Your participation is voluntary. Please read the text below carefully.</p>
+            ${INFO.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("")}
+            <p>If you would like to hear about the results, write to the contact person above.</p>
+            <div class="confirm">
+              <p>By ticking the box I confirm that:</p>
+              <ul>
+                <li>I have read and understood the study information.</li>
+                <li>I had enough time to decide about my participation and take part voluntarily.</li>
+                <li>I am 18 or older and fulfil the stated conditions for participation.</li>
+                <li>I agree that the data described above is collected and used as described.</li>
+                <li>I know that the data may be published in anonymised form.</li>
+                <li>I know that I can stop at any time.</li>
+              </ul>
+              <label class="agree">
+                <input type="checkbox" id="agree-box"${S.agree ? " checked" : ""}>
+                <span>I agree to take part, and I am wearing headphones.</span>
+              </label>
+            </div>
+          </div>`, "consent", 0, "continue →");
+        nextBtn.disabled = !S.agree;
+        $("agree-box").addEventListener("change", (e) => {
+          S.agree = e.target.checked;
+          nextBtn.disabled = !S.agree;
+          save();
+        });
+        onNext = () => go("howto");
+      }
+
+      // Screen 2: how the study works, in the page's lowercase style. No tick here: start is open at once.
+      function renderHowto() {
         show(`
           <div class="consent">
             <div class="slab">welcome to our user study</div>
@@ -506,25 +557,11 @@
             <p><b>a 20 chf galaxus gift card will be raffled among participants. (optional participation)</b></p>
             <p>please do the study in a quiet place with good headphones. play this sound and set a comfortable volume:</p>
             ${pl("volume", FIRST_REF, "the volume sound")}
-            <div class="slab info-slab">study information</div>
-            <p>we would like to ask you if you are willing to participate in our research project. your participation is voluntary. please read the text below carefully.</p>
-            <ul class="info">${INFO.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join("")}</ul>
-            <p>by ticking the box i confirm that:</p>
-            <ul>
-              <li>i have read and understood the study information.</li>
-              <li>i had enough time to decide about my participation and take part voluntarily.</li>
-              <li>i am 18 or older and fulfil the stated conditions for participation.</li>
-              <li>i agree that the data described above is collected and used as described.</li>
-              <li>i know that the data may be published in anonymised form.</li>
-              <li>i know that i can stop at any time.</li>
-            </ul>
-            <label class="agree">
-              <input type="checkbox" id="agree-box">
-              <span>i agree to take part, and i am wearing headphones.</span>
-            </label>
-          </div>`, "consent", 0, "continue →");
+          </div>`, "how it works", 0, "start →");
         wire(stage, () => {});
-        $("agree-box").addEventListener("change", (e) => (nextBtn.disabled = !e.target.checked));
+        nextBtn.disabled = false;
+        backBtn.style.display = "";
+        onBack = () => go("consent");
         onNext = () => {
           S.payload.started_at = new Date().toISOString();
           go("page", 0);
@@ -852,7 +889,8 @@
       }
       function render() {
         ({
-          intro: renderIntro,
+          consent: renderConsent,
+          howto: renderHowto,
           page: renderPage,
           background: renderBackground,
           end: renderEnd,
@@ -872,7 +910,7 @@
       fetch("trials.json", { cache: "no-store" })   // an older cached trial list must never load
         .then((r) => r.json())
         .then(({ pages }) => {
-          FIRST_REF = pages[0].ref;   // the intro's volume-setting sound
+          FIRST_REF = pages[0].ref;   // the "how it works" screen's volume-setting sound
           const A = shuffle(pages.filter((p) => p.block === "A"), rng(hash(pid + ":A")));
           let B = shuffle(pages.filter((p) => p.block === "B"), rng(hash(pid + ":B")));
           if (B[0].ref === A[CORE.A - 1].ref) B = [...B.slice(1), B[0]];
