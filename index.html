@@ -480,7 +480,7 @@
         const INFO = [
           ["what is investigated and how?", "we compare several methods that transfer the style of one sound recording onto another sound effect. you listen to short sounds and rate them; your ratings tell us how well each method works. there is no direct benefit for you; the results support research on tools for sound design."],
           ["who can participate?", "anyone aged 18 or older who has headphones."],
-          ["what am i supposed to do?", "listen to the sounds on 8 pages and answer the questions on each page. this takes about 10 minutes, in one sitting, on your own device. at the end you can rate up to 4 more pages if you like."],
+          ["what am i supposed to do?", "listen to the sounds on 8 pages and answer the questions on each page. this takes about 15 minutes, in one sitting, on your own device. at the end you can rate up to 4 more pages if you like."],
           ["what are my rights?", "your participation is voluntary. you can withdraw at any time, without giving reasons and without any disadvantage, by closing the page. your answers are saved after every page; the answers you gave up to then are kept. they carry no name and cannot be traced back to you, so they cannot be deleted afterwards."],
           ["what risks and benefits can i expect?", "no risks beyond everyday listening over headphones. the sounds are short game sound effects and some are noisy, so please set a comfortable volume first."],
           ["will i be compensated?", "there is no payment. if you wish, you can enter a raffle for one 20 chf galaxus gift card at the end."],
@@ -502,16 +502,18 @@
             </ul>
             <p>on each page we ask you four questions about the test sounds, one question at a time:</p>
             <ul>${asks}</ul>
-            <p>this study has 2 parts and takes approximately 10 minutes</p>
+            <p>this study has 2 parts and takes approximately 15 minutes</p>
             <p><b>a 20 chf galaxus gift card will be raffled among participants. (optional participation)</b></p>
             <p>please do the study in a quiet place with good headphones. play this sound and set a comfortable volume:</p>
             ${pl("volume", FIRST_REF, "the volume sound")}
             <div class="slab info-slab">study information</div>
+            <p>we would like to ask you if you are willing to participate in our research project. your participation is voluntary. please read the text below carefully.</p>
             <ul class="info">${INFO.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join("")}</ul>
             <p>by ticking the box i confirm that:</p>
             <ul>
               <li>i have read and understood the study information.</li>
-              <li>i take part voluntarily.</li>
+              <li>i had enough time to decide about my participation and take part voluntarily.</li>
+              <li>i am 18 or older and fulfil the stated conditions for participation.</li>
               <li>i agree that the data described above is collected and used as described.</li>
               <li>i know that the data may be published in anonymised form.</li>
               <li>i know that i can stop at any time.</li>
